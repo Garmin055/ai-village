@@ -1,0 +1,270 @@
+{
+ "id": "ivy",
+ "name": "Ivy",
+ "gender": "f",
+ "height": 1.56,
+ "items": [
+  {
+   "mesh": "long",
+   "slot": "hair",
+   "name": "Long hair",
+   "on": true
+  },
+  {
+   "mesh": "bob",
+   "slot": "hair",
+   "name": "Bob",
+   "on": false
+  },
+  {
+   "mesh": "bun",
+   "slot": "hair",
+   "name": "Hair bun",
+   "on": false
+  },
+  {
+   "mesh": "tails",
+   "slot": "hair",
+   "name": "Pigtails",
+   "on": false
+  },
+  {
+   "mesh": "short",
+   "slot": "hair",
+   "name": "Short hair",
+   "on": false
+  },
+  {
+   "mesh": "tee",
+   "slot": "top",
+   "name": "T-shirt",
+   "on": false
+  },
+  {
+   "mesh": "sweater",
+   "slot": "top",
+   "name": "Sweater",
+   "on": true
+  },
+  {
+   "mesh": "stripe",
+   "slot": "top",
+   "name": "Striped shirt",
+   "on": false
+  },
+  {
+   "mesh": "pants",
+   "slot": "bottom",
+   "name": "Pants",
+   "on": true
+  },
+  {
+   "mesh": "shorts",
+   "slot": "bottom",
+   "name": "Shorts",
+   "on": false
+  },
+  {
+   "mesh": "skirt",
+   "slot": "bottom",
+   "name": "Skirt",
+   "on": false
+  },
+  {
+   "mesh": "jacket",
+   "slot": "outer",
+   "name": "Jacket",
+   "on": false
+  },
+  {
+   "mesh": "vest",
+   "slot": "outer",
+   "name": "Vest",
+   "on": false
+  },
+  {
+   "mesh": "sneakers",
+   "slot": "shoes",
+   "name": "Sneakers",
+   "on": true
+  },
+  {
+   "mesh": "boots",
+   "slot": "shoes",
+   "name": "Boots",
+   "on": false
+  },
+  {
+   "mesh": "glasses",
+   "slot": "acc",
+   "name": "Glasses",
+   "on": false
+  },
+  {
+   "mesh": "cap",
+   "slot": "acc",
+   "name": "Cap",
+   "on": false
+  },
+  {
+   "mesh": "scarf",
+   "slot": "acc",
+   "name": "Scarf",
+   "on": false
+  },
+  {
+   "mesh": "backpack",
+   "slot": "acc",
+   "name": "Backpack",
+   "on": false
+  }
+ ],
+ "colors": {
+  "skin": "#f0c6a4",
+  "hair": "#7a4526",
+  "top": "#c75b7a",
+  "bottom": "#40506e",
+  "outer": "#d9b26f",
+  "shoes": "#5b3a2e",
+  "acc": "#3f8f86"
+ },
+ "variants": {
+  "Ocean": {
+   "hair": "#2b3a55",
+   "top": "#3f8fc4",
+   "bottom": "#23395b",
+   "outer": "#7fb7d6",
+   "shoes": "#f2f2f2",
+   "acc": "#f2c14e"
+  },
+  "Forest": {
+   "hair": "#5a3a22",
+   "top": "#5f8f4e",
+   "bottom": "#6b5a41",
+   "outer": "#2f5d46",
+   "shoes": "#4a3527",
+   "acc": "#e08e45"
+  },
+  "Sunset": {
+   "hair": "#7a3b1d",
+   "top": "#e8743b",
+   "bottom": "#4b3b52",
+   "outer": "#b23a48",
+   "shoes": "#2d2a32",
+   "acc": "#f4c95d"
+  },
+  "Berry": {
+   "hair": "#3a2230",
+   "top": "#b04a7a",
+   "bottom": "#3b3355",
+   "outer": "#7a4d8c",
+   "shoes": "#efe6ea",
+   "acc": "#6fc3b2"
+  },
+  "Mono": {
+   "hair": "#26262a",
+   "top": "#e9e9ea",
+   "bottom": "#3a3a40",
+   "outer": "#77777f",
+   "shoes": "#1f1f23",
+   "acc": "#c94f4f"
+  }
+ },
+ "joints": {
+  "Hips": [
+   0.0,
+   0.968,
+   0
+  ],
+  "Spine": [
+   0.0,
+   0.9896,
+   0
+  ],
+  "Chest": [
+   0.0,
+   1.1127,
+   0
+  ],
+  "Neck": [
+   0.0,
+   1.3098,
+   0
+  ],
+  "Head": [
+   0.0,
+   1.3788,
+   0
+  ],
+  "Shoulder_L": [
+   0.0638,
+   1.2666,
+   0
+  ],
+  "Shoulder_R": [
+   -0.0638,
+   1.2666,
+   0
+  ],
+  "UpperArm_L": [
+   0.133,
+   1.2666,
+   0
+  ],
+  "UpperArm_R": [
+   -0.133,
+   1.2666,
+   0
+  ],
+  "LowerArm_L": [
+   0.353,
+   1.2666,
+   0
+  ],
+  "LowerArm_R": [
+   -0.353,
+   1.2666,
+   0
+  ],
+  "Hand_L": [
+   0.561,
+   1.2666,
+   0
+  ],
+  "Hand_R": [
+   -0.561,
+   1.2666,
+   0
+  ],
+  "UpperLeg_L": [
+   0.0746,
+   0.9099,
+   0
+  ],
+  "UpperLeg_R": [
+   -0.0746,
+   0.9099,
+   0
+  ],
+  "LowerLeg_L": [
+   0.0746,
+   0.4962,
+   0
+  ],
+  "LowerLeg_R": [
+   -0.0746,
+   0.4962,
+   0
+  ],
+  "Foot_L": [
+   0.0746,
+   0.1109,
+   0
+  ],
+  "Foot_R": [
+   -0.0746,
+   0.1109,
+   0
+  ]
+ }
+}

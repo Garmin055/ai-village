@@ -1,0 +1,25 @@
+# AI Village. The residents' computer (workshop) is a container of its own, apart from the village server (app). It can reach the internet but not the home network.
+name: ai-village
+services:
+  app:
+    build: { context: ., dockerfile: kit/app/Dockerfile }
+    init: true
+    restart: unless-stopped
+    depends_on: [workshop]
+    ports: ["${BIND:-127.0.0.1}:${PORT:-3995}:3995"]
+    environment: { DATA_DIR: /data, LAB_HOST: workshop, LAB_SSH: /data/.ssh, PORT: "3995", HOST: 0.0.0.0, VILLAGE_TZ: "${VILLAGE_TZ:-UTC}" }
+    volumes: ["data:/data", "keys:/keys"]
+    mem_limit: 800m
+  workshop:
+    build: { context: ., dockerfile: kit/workshop/Dockerfile }
+    init: true
+    restart: unless-stopped
+    hostname: workshop
+    environment: { TZ: "${VILLAGE_TZ:-UTC}" }
+    cap_add: [SYS_ADMIN, NET_ADMIN]
+    security_opt: ["apparmor:unconfined"]
+    volumes: ["home:/home", "srv:/srv", "keys:/keys"]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 600
+volumes: { data: {}, keys: {}, home: {}, srv: {} }

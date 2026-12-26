@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""The village command. Puts a request into the mailbox in the home folder; the Yard reads and answers it after the command has ended."""
+import json, os, sys, time, uuid
+S = '/srv/village/state.json'
+def die(m): print(m); sys.exit(1)
+def send(o):
+    if os.environ.get('OFFICE', 'workshop') != 'workshop': die('Yard work can only be done in the Workshop.')
+    d = os.path.expanduser('~/.village'); os.makedirs(d, exist_ok=True)
+    p = f'{d}/{time.time_ns()}-{uuid.uuid4().hex[:6]}'
+    with open(p + '.tmp', 'w') as f: json.dump(o, f, ensure_ascii=True)
+    os.rename(p + '.tmp', p + '.json'); print('Handed in to the Yard. The result appears below once this command has ended.')
+def src(p):
+    try: s = open(os.path.expanduser(p), encoding='utf-8').read()
+    except Exception as e: die(f'Cannot read the program file: {e}')
+    if len(s) > 60000: die('The program must be 60KB or less. Keep big data in /srv/shared and load it from there.')
+    return s
+a = sys.argv[1:]; c = a[0] if a else 'guide'
+if c == 'guide': print(open('/srv/village/GUIDE.md', encoding='utf-8').read())
+elif c in ('map', 'list'):
+    st = json.load(open(S))
+    if c == 'map':
+        print('# blocked (wall, tree, water)  = road or floor  . free ground  o made by residents   (top row is z=0, leftmost is x=0)')
+        print('    ' + ''.join(str(i // 10) for i in range(len(st['map'][0])))); print('    ' + ''.join(str(i % 10) for i in range(len(st['map'][0]))))
+        for i, r in enumerate(st['map']): print(f'{i:3} {r}')
+        print(f"Materials: {st['material']}/{st['materialMax']}")
+    else:
+        for o in st['objects']: print(f"{o['id']}. {o['name']} - {o['desc']} (made by {o['owner']}, {o['where']}{', under construction' if o['building'] else ''}{', has a program' if o['program'] else ''}) copy {o['copy']} coins, materials {o['need']}, {'can be carried' if o.get('portable') else 'make portable for ' + str(o.get('fee')) + ' coins'}")
+        if not st['objects']: print('There is nothing yet.')
+elif c == 'inspect' and len(a) == 2 and a[1].isdigit():
+    o = next((o for o in json.load(open(S))['objects'] if o['id'] == int(a[1])), None)
+    if not o: die('There is no such number')
+    print(json.dumps({k: o[k] for k in ('name', 'desc', 'kind', 'size', 'solid', 'lang', 'every')}, ensure_ascii=False)); print('parts:')
+    for p in o['parts']: print('  ' + json.dumps(p, ensure_ascii=False))
+    if o['program']: print('program:\n' + open(f"/srv/village/objects/{o['id']}/main", encoding='utf-8').read())
+elif c == 'submit' and len(a) == 2:
+    try: b = json.load(open(a[1], encoding='utf-8'))
+    except Exception as e: die(f'Cannot read the plan: {e}')
+    if not isinstance(b, dict): die('The plan must be a JSON object.')
+    if b.get('program'): os.chdir(os.path.dirname(os.path.abspath(a[1]))); b['program'] = src(b['program'])
+    send({'cmd': 'submit', 'plan': b})
+elif c == 'copy' and len(a) in (2, 4) and all(x.lstrip('-').isdigit() for x in a[1:]): send({'cmd': 'copy', 'id': int(a[1]), 'pos': [int(x) for x in a[2:]]})
+elif c == 'remove' and len(a) == 2 and a[1].isdigit(): send({'cmd': 'remove', 'id': int(a[1])})
+elif c == 'portable' and len(a) == 2 and a[1].isdigit(): send({'cmd': 'portable', 'id': int(a[1])})
+elif c == 'update' and len(a) == 3 and a[1].isdigit(): send({'cmd': 'update', 'id': int(a[1]), 'program': src(a[2])})
+else: die('Usage: village guide | map | list | inspect NO | submit PLAN.json | copy NO [X Z] | portable NO | update NO FILE | remove NO')

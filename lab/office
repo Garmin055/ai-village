@@ -1,0 +1,24 @@
+#!/bin/bash
+# office <office> <account> <time limit> <command> [seconds the village clock is ahead]  — runs a command with the rights of an office (only called by root)
+#   Groups decide which folders can be reached, read-only mounts decide writing, and network namespaces decide internet access.
+set -e
+O=$1 U=$2 T=$3 CMD=$4 SKEW=${5:-0}
+[[ $SKEW =~ ^[+-]?[0-9]+$ ]] || SKEW=0; [[ $SKEW == [+-]* ]] || SKEW=+$SKEW
+[[ $U =~ ^resident[0-9]+$ && $T =~ ^[0-9]+$ ]] || { echo 'bad call'; exit 2; }
+case $O in
+  workshop) RW=workshop RO=lab NET=1;; lab) RW=lab RO= NET=1;; studio) RW=studio RO=lab NET=;; control) RW=control RO='workshop lab studio' NET=;;
+  *) echo 'unknown office'; exit 2;;
+esac
+if [ -z "$IN_OFFICE" ]; then
+  export IN_OFFICE=1; F=-m; [ -z "$NET" ] && F="$F -n"
+  exec unshare $F --propagation private "$0" "$O" "$U" "$T" "$CMD" "$SKEW"
+fi
+[ -z "$NET" ] && ip link set lo up
+G=$(id -g residents 2>/dev/null || getent group residents | cut -d: -f3)
+for d in $RW $RO; do G=$G,$(getent group office-$d | cut -d: -f3); done
+for d in $RO; do mount --bind /srv/office/$d /srv/office/$d; mount -o remount,bind,ro /srv/office/$d; done
+cd /home/$U
+unset IN_OFFICE
+FT=$(ls /usr/lib/*/faketime/libfaketime.so.1 2>/dev/null | head -1); CLOCK=(); [ "$SKEW" != +0 ] && [ -n "$FT" ] && CLOCK=(LD_PRELOAD=$FT FAKETIME=${SKEW}s FAKETIME_DONT_FAKE_MONOTONIC=1 NO_FAKE_STAT=1)   # match the village clock
+exec prlimit --nproc=200 --nofile=4096 --core=0 setpriv --reuid=$U --regid=$U --groups=$G --no-new-privs --inh-caps=-all \
+  env -i HOME=/home/$U USER=$U LOGNAME=$U SHELL=/bin/bash OFFICE=$O TERM=dumb PATH=/usr/local/bin:/usr/bin:/bin timeout -k 3 "$T" env "${CLOCK[@]}" bash -lc "umask 002; $CMD"

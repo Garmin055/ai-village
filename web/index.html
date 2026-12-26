@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2126">
+<title>AI Village</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Village"></canvas>
+<div id="labels"></div>
+
+<header id="top" hidden>
+  <div class="clock"><button id="btn-time" aria-label="Skip time"><b id="time"></b></button><span id="notice"></span></div>
+  <nav>
+    <button id="btn-who">Residents<em id="who-n" hidden></em></button>
+    <button id="btn-board">Board</button>
+    <button id="btn-chat">Texts<em id="chat-n" hidden></em></button>
+    <button id="btn-obj">Objects</button>
+    <button id="btn-set">Admin</button>
+  </nav>
+</header>
+
+<div id="cam" role="group" aria-label="Dragging the view" hidden><button id="cam-back" aria-label="Back to the first angle" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.6 4"/></svg></button><button id="cam-move" aria-pressed="true">Move</button><button id="cam-turn" aria-pressed="false">Rotate</button></div>
+
+<section id="panel" hidden aria-label="Resident">
+  <div id="p-grip" role="separator" aria-label="Resize panel" tabindex="0"></div>
+  <div class="p-head">
+    <button id="p-back" class="ghost backb" aria-label="Back" hidden>‹</button>
+    <i id="p-dot"></i>
+    <div class="p-who"><h2 id="p-name"></h2><p id="p-state"></p></div>
+    <button id="p-ctl" class="ghost">Drive</button>
+    <button id="p-edit" class="ghost">Edit</button>
+    <button id="p-close" class="ghost" aria-label="Close">Close</button>
+  </div>
+  <div class="p-stat">
+    <div class="meter"><span id="p-bar"></span></div>
+    <span id="p-hp"></span><span id="p-energy"></span><span id="p-bat"></span><span id="p-money"></span>
+  </div>
+  <div class="tabs" role="tablist" id="p-tabs">
+    <button role="tab" data-tab="phone">Texts</button><button role="tab" data-tab="life">Activity</button><button role="tab" data-tab="bag">Bag</button><button role="tab" data-tab="pc">Computer</button><button role="tab" data-tab="files">Files</button>
+  </div>
+  <div id="p-body" tabindex="0"></div>
+  <form id="p-form"><textarea id="p-text" rows="1" placeholder="Send a text" aria-label="Text message"></textarea><button>Send</button></form>
+</section>
+
+<section id="bar" hidden aria-label="Controls"><div id="bar-text" role="status"></div><div id="bar-acts"></div></section>
+
+<dialog id="dlg"></dialog>
+
+<form id="login" hidden>
+  <h1>AI Village</h1>
+  <label for="key">Access key</label>
+  <input id="key" type="password" autocomplete="current-password" required>
+  <button>Enter</button>
+  <p id="login-err" role="alert"></p>
+</form>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

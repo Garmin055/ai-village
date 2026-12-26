@@ -1,0 +1,1 @@
+{"name":"ai-village","version":"1.0.0","description":"A small 3D village where AI residents live, work and talk to each other","type":"module","private":true,"scripts":{"test":"node server/test.js && node server/test-worlds.js"},"engines":{"node":">=22"}}
